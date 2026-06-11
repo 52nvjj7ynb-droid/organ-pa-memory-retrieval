@@ -5,12 +5,16 @@
 Pure, deterministic, stdlib-only. No DB / network / LLM. Faithful extraction of
 the ranking policy in `app/services/pa_memory_retrieval.py::get_pa_context`.
 
-## Shape
+## Ports
 
-- **Inputs** (read from `state`): `operator_id`, `session_topic`, `candidates`.
-- **Outputs** (written under `output`): `always_loaded`, `on_demand`,
-  `tokens_estimated`, `truncated`.
-- **Config**: `context.max_tokens` (integer, default 500).
+Declared in `ports.json`, validated by `check_ports.py` against the (vendored)
+`types.json` vocabulary.
+
+- **Inputs** (read from `state`): `operator_id` (string, required),
+  `session_topic` (string, required), `candidates` (array, optional).
+- **Outputs** (written under `output`): `always_loaded` (array), `on_demand`
+  (array), `tokens_estimated` (integer), `truncated` (boolean).
+- **Config (not a port)**: `context.max_tokens` (integer, default 500).
 
 ## Assertions
 
@@ -27,6 +31,6 @@ the ranking policy in `app/services/pa_memory_retrieval.py::get_pa_context`.
 - **A8** malformed candidate (non-dict, or missing `id`/`content`) is skipped,
   never raised.
 - **A9** invalid `max_tokens` (negative / bool / non-int) ⇒ default 500.
-- **A10** output dict keys are EXACTLY the four output names, always.
+- **A10** output dict keys are EXACTLY the four declared output ports, always.
 - **A11** fail-safe: malformed/empty state ⇒ empty result, `confidence=0.0`.
 - **A12** `self_metric.confidence ∈ [0.0, 1.0]` on every input.

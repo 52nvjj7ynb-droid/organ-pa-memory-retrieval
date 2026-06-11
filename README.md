@@ -17,6 +17,30 @@ The organ reads `{state, context}` JSON on stdin (or via the `ORGAN_INPUT` env
 var — a literal JSON value or a path to a `.json` file) and writes
 `{output, rationale, self_metric}` JSON on stdout.
 
+### Ports (`ports.json`)
+
+| Direction | Name | Type | Required |
+|-----------|------|------|----------|
+| input  | `operator_id`   | string  | yes |
+| input  | `session_topic` | string  | yes |
+| input  | `candidates`    | array   | no  |
+| output | `always_loaded`     | array   | — |
+| output | `on_demand`         | array   | — |
+| output | `tokens_estimated`  | integer | — |
+| output | `truncated`         | boolean | — |
+
+`context.max_tokens` (integer, default `500`) is a **budget knob**, not a port —
+it configures the packing budget rather than carrying data.
+
+> **Vendored vocabulary.** The canonical type vocabulary at
+> `Data-Flow-Advisory/orchestrator@feat/drift-gate/types.json` was **unreachable
+> (HTTP 404)** when this organ was authored (2026-06-11), as was
+> `CONNECTORS.md`. Following the connection-standard rollout playbook, a local
+> `types.json` vendors the standard JSON-primitive vocabulary so the conformance
+> check is self-contained and green. **Reconcile these type names against the
+> canonical vocabulary once it is readable** (no new types were invented — all
+> ports use plain JSON primitives: `string` / `integer` / `boolean` / `array`).
+
 ### Input
 
 ```json
@@ -36,7 +60,6 @@ var — a literal JSON value or a path to a `.json` file) and writes
 Each candidate: `id`, `content`, `importance` (int), `topic_set` (list of
 strings), `recency_days` (number), `source` (string). Candidates missing
 `id`/`content`, or that are not objects, are skipped (fail-safe).
-`context.max_tokens` (integer, default `500`) configures the packing budget.
 
 ### Output
 
@@ -78,11 +101,15 @@ Fails safe to an empty result (`always_loaded=[]`, `on_demand=[]`,
 
 - **`check_contract.py`** — `decide()` emits `{output, rationale,
   self_metric.confidence∈[0,1]}` on every sample + empty state.
+- **`check_ports.py`** — `ports.json` parses; every port type is in the
+  vocabulary; `decide()` reads every declared input name and writes **exactly**
+  the declared output names (checked statically and at runtime on every sample).
 - **`pytest`** — the unit + CLI suite.
 
 Run locally:
 
 ```bash
 python3 check_contract.py
+python3 check_ports.py
 python -m pytest -q
 ```

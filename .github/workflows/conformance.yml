@@ -1,9 +1,9 @@
 name: conformance
 # Every organ proves itself before it's trusted: its decide() must satisfy the
-# CONTRACT.md shape on every sample, and its tests must pass. A brick that drifts
-# from the contract (no top-level organ.py, a renamed entrypoint, a malformed
-# return) goes RED here — so the always-fed train and the A/B judgment layer only
-# ever compose CONFORMING organs.
+# CONTRACT.md shape on every sample, its declared ports must be valid and
+# honoured, and its tests must pass. A brick that drifts from the contract or
+# its ports goes RED here — so the always-fed train and the A/B judgment layer
+# only ever compose CONFORMING organs.
 on:
   push:
   pull_request:
@@ -20,6 +20,9 @@ jobs:
 
       - name: Contract — decide() emits {output, rationale, self_metric.confidence} on every sample
         run: python3 check_contract.py
+
+      - name: Ports — ports.json valid, types in vocabulary, decide reads/writes declared names
+        run: python3 check_ports.py
 
       - name: Tests
         run: |

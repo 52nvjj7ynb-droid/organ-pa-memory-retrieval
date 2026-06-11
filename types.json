@@ -1,0 +1,11 @@
+{
+  "_comment": "VENDORED port-type vocabulary. The canonical vocabulary lives at Data-Flow-Advisory/orchestrator@feat/drift-gate/types.json, which was UNREACHABLE (HTTP 404) when this organ was authored (2026-06-11). Per the connection-standard rollout playbook, a local copy of the standard JSON-primitive vocabulary is vendored here so the conformance check is self-contained and green. When the canonical types.json becomes readable, reconcile these type names against it (see PR notes).",
+  "types": {
+    "string": {"description": "A text value."},
+    "integer": {"description": "A whole number."},
+    "number": {"description": "A numeric value (integer or float)."},
+    "boolean": {"description": "A true/false value."},
+    "object": {"description": "A JSON object / mapping."},
+    "array": {"description": "A JSON array / list."}
+  }
+}

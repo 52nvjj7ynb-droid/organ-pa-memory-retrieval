@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    {"name": "operator_id", "type": "string", "required": true},
+    {"name": "session_topic", "type": "string", "required": true},
+    {"name": "candidates", "type": "array", "required": false}
+  ],
+  "outputs": [
+    {"name": "always_loaded", "type": "array"},
+    {"name": "on_demand", "type": "array"},
+    {"name": "tokens_estimated", "type": "integer"},
+    {"name": "truncated", "type": "boolean"}
+  ]
+}
