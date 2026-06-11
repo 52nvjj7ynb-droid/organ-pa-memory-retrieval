@@ -1,0 +1,12 @@
+{
+  "state": {
+    "operator_id": "jules",
+    "session_topic": "fleet pacing",
+    "candidates": [
+      {"id": "m1", "content": "Operator reserve is a weekly-scoped floor.", "importance": 5, "topic_set": ["fleet", "pacing"], "recency_days": 2, "source": "handoff"},
+      {"id": "m2", "content": "Pace gate is a pure x>b comparison.", "importance": 3, "topic_set": ["pacing"], "recency_days": 1, "source": "pr"},
+      {"id": "m3", "content": "Old surge_factor starves half the week.", "importance": 2, "topic_set": ["billing"], "recency_days": 40, "source": "note"}
+    ]
+  },
+  "context": {"max_tokens": 500}
+}

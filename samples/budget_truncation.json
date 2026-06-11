@@ -1,0 +1,11 @@
+{
+  "state": {
+    "operator_id": "tom",
+    "session_topic": "onboarding",
+    "candidates": [
+      {"id": "a", "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "importance": 2, "topic_set": ["onboarding"], "recency_days": 0, "source": "x"},
+      {"id": "b", "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB", "importance": 1, "topic_set": ["onboarding"], "recency_days": 0, "source": "x"}
+    ]
+  },
+  "context": {"max_tokens": 12}
+}
